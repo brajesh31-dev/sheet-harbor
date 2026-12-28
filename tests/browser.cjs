@@ -50,6 +50,8 @@ async function exercise(browser,url,width,reducedMotion) {
   await equal(page,'#rotated-grid',20);
   await equal(page,'#gain',1);
   await equal(page,'#utilization','67.34%');
+  assert.equal(await page.locator('#plate').isVisible(),true);
+  assert.equal(await page.locator('#plate').getAttribute('hidden'),null);
   assert.equal(await page.locator('[data-piece]').count(),21);
   assert.equal(await page.locator('#row-ledger .row-item').count(),6);
   await overflow(page);
@@ -78,10 +80,15 @@ async function exercise(browser,url,width,reducedMotion) {
   assert.match(await page.locator('#error').textContent(),/whole number/);
   assert.equal(await page.locator('#receipt').isVisible(),false);
   assert.equal(await page.locator('#plate').isVisible(),false);
+  assert.equal(await page.locator('#plate').getAttribute('hidden'),'');
+  assert.equal(await page.locator('#plate').locator('*').count(),0);
   assert.equal(await page.locator('#row-ledger .row-item').count(),0);
 
   await page.locator('#reset').click();
   await equal(page,'#count',21);
+  assert.equal(await page.locator('#plate').isVisible(),true);
+  assert.equal(await page.locator('#plate').getAttribute('hidden'),null);
+  assert.equal(await page.locator('[data-piece]').count(),21);
   await page.locator('#preset').selectOption('notes');
   await equal(page,'#stock-size','215.9 × 279.4 mm');
   assert.match(await page.locator('#sheet-source').textContent(),/Library of Congress/);
