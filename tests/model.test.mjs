@@ -125,11 +125,36 @@ test('catalogue rejects missing, duplicate and malformed stock',() => {
   assert.throws(()=>validateCatalogue({...data,stock:[{...data.stock[0],width:'2100'}]}));
 });
 
+const canonicalUrl = 'https://brajesh31-dev.github.io/sheet-harbor/';
+
+function assertCanonical(html) {
+  // Match the authored link structure, then compare its entire literal URL.
+  // Do not use a partial hostname regular expression as validation.
+  const links = [...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)];
+  assert.equal(links.length,1,'Exactly one canonical link is required');
+  assert.equal(links[0][1],canonicalUrl,'Canonical URL must match exactly');
+}
+
+test('canonical regression rejects deceptive host, path and duplicate link',() => {
+  const link = href => '<link rel="canonical" href="' + href + '">';
+  assert.doesNotThrow(()=>assertCanonical(link(canonicalUrl)));
+  for (const wrong of [
+    'https://brajesh31-devXgithubYio/sheet-harbor/',
+    'https://brajesh31-dev.github.io.example/sheet-harbor/',
+    'https://brajesh31-dev.github.io/other/',
+    'https://brajesh31-dev.github.io/sheet-harbor/?other=1'
+  ]) {
+    assert.throws(()=>assertCanonical(link(wrong)),/Canonical URL must match exactly/);
+  }
+  assert.throws(()=>assertCanonical(link(canonicalUrl)+link(canonicalUrl)),/Exactly one/);
+  assert.throws(()=>assertCanonical('<p>'+canonicalUrl+'</p>'),/Exactly one/);
+});
+
 test('static CSP, canonical and source-only package',() => {
   const read = p => fs.readFileSync(new URL(p,import.meta.url),'utf8');
   const html=read('../site/index.html');
   assert.match(html,/default-src 'none'/);
-  assert.match(html,/https:\/\/brajesh31-dev.github.io\/sheet-harbor\//);
+  assertCanonical(html);
   assert.match(html,/\.\/app\.mjs/);
   assert.equal(JSON.parse(read('../package.json')).private,true);
 });
