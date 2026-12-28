@@ -1,0 +1,17 @@
+name: Model discrepancy
+description: Report an incorrect classroom row count, geometry, or area receipt.
+title: "[Model]: "
+body:
+  - type: textarea
+    id: geometry
+    attributes:
+      label: Invented dimensions in mm and rotation policy
+    validations:
+      required: true
+  - type: textarea
+    id: calculation
+    attributes:
+      label: Independent expected row count or geometry and actual receipt
+      description: Explain the row-based arithmetic, not an unrestricted packing result.
+    validations:
+      required: true
