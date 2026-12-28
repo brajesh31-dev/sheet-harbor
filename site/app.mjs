@@ -28,7 +28,8 @@ function stock() {
 function clearResult() {
   $('receipt').hidden = true;
   $('plate').replaceChildren();
-  $('plate').hidden = true;
+  // SVGElement does not reflect the HTMLElement.hidden property.
+  $('plate').setAttribute('hidden', '');
   $('empty').hidden = true;
   $('stock-size').textContent = '';
   $('row-ledger').replaceChildren();
@@ -37,7 +38,7 @@ function clearResult() {
 function draw(g, result) {
   const svg = $('plate');
   svg.replaceChildren();
-  svg.hidden = false;
+  svg.removeAttribute('hidden');
   svg.setAttribute('viewBox', '0 0 ' + g.stockWidth + ' ' + g.stockHeight);
   const desc = result.count + ' inserts arranged in ' + result.rows.length + ' horizontal rows.';
   svg.append(element('title',{id:'plate-title'},'Sheet layout'));
