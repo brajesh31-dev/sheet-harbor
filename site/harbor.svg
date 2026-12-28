@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" role="img" aria-labelledby="title">
+<title id="title">Paper rectangles on a registration board</title>
+<rect x="110" y="32" width="430" height="366" rx="5" fill="#c1cbb6" stroke="#617768"/>
+<g fill="none" stroke="#819687" stroke-width="1"><path d="M130 56h392M130 76h392M130 96h392M130 116h392M130 136h392M130 156h392M130 176h392M130 196h392M130 216h392M130 236h392M130 256h392M130 276h392M130 296h392M130 316h392M130 336h392M130 356h392M130 376h392"/><path d="M130 56v320M150 56v320M170 56v320M190 56v320M210 56v320M230 56v320M250 56v320M270 56v320M290 56v320M310 56v320M330 56v320M350 56v320M370 56v320M390 56v320M410 56v320M430 56v320M450 56v320M470 56v320M490 56v320M510 56v320"/></g>
+<g transform="rotate(-8 290 215)"><rect x="177" y="65" width="236" height="322" fill="#455e4f" opacity=".23"/><rect x="170" y="58" width="236" height="322" fill="#faf6e8" stroke="#536d57"/>
+<g fill="#a9c8ae" stroke="#315f52"><rect x="188" y="76" width="64" height="49"/><rect x="260" y="76" width="64" height="49"/><rect x="332" y="76" width="56" height="49"/><rect x="188" y="133" width="64" height="49"/><rect x="260" y="133" width="64" height="49"/><rect x="332" y="133" width="56" height="49"/></g>
+<g fill="#dda87c" stroke="#ad522c"><rect x="188" y="193" width="45" height="72"/><rect x="241" y="193" width="45" height="72"/><rect x="294" y="193" width="45" height="72"/><rect x="347" y="193" width="41" height="72"/></g>
+<path d="M188 285h200M188 298h200M188 311h200M188 324h200M188 337h200M188 350h200" stroke="#a4af96" stroke-dasharray="4 5" fill="none"/></g>
+<g fill="#ad522c"><circle cx="112" cy="32" r="6"/><circle cx="540" cy="398" r="6"/></g>
+<g font-family="Georgia,serif" fill="#315f52"><text x="430" y="27" font-size="15">PLATE 01</text><text x="118" y="420" font-size="14">ROW / REPEAT / TURN</text></g>
+<path d="M85 65v300m-8-300h16m-16 300h16M560 60h34m-17-17v34" stroke="#ad522c" stroke-width="2" fill="none"/>
+</svg>
