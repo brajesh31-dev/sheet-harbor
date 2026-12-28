@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A local paper-layout study bench: compare rectangular insert rows, rotation, margins and gutters.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://brajesh31-dev.github.io/sheet-harbor/">
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./harbor.svg" type="image/svg+xml">
+<title>Sheet Harbor | Row layout study</title>
+</head>
+<body>
+<a class="skip" href="#bench">Skip to bench</a>
+<header class="mast"><span>SH / 01</span><span>Paper arithmetic · local study</span></header>
+<main id="bench">
+<section class="hero">
+  <div><p class="kicker">The useful rectangle</p><h1>Sheet<br>Harbor<span>.</span></h1>
+  <p>A quiet arrangement bench for repeated paper shapes. Compare row orientations and see exactly where the unused sheet remains.</p></div>
+  <img src="./harbor.svg" alt="Original graphic of overlapping ruled-paper rectangles and brass-colored registration marks">
+</section>
+<p id="loading" role="status">Opening the local catalogue…</p>
+<div id="load-error" hidden><p>Catalogue unavailable. Check the local file and try again.</p><button id="retry">Retry</button></div>
+<section id="lab" hidden>
+<div class="workbench">
+<section class="inputs" aria-label="Layout settings">
+<p class="kicker">01 / stock &amp; inserts</p>
+<label>Illustrative preset<select id="preset"></select></label>
+<label>Sheet<select id="stock"></select></label>
+<p id="sheet-source" class="small"></p>
+<div class="paired">
+<label>Insert width (mm)<input id="width" type="text" inputmode="numeric" maxlength="3"></label>
+<label>Insert height (mm)<input id="height" type="text" inputmode="numeric" maxlength="3"></label>
+<label>Edge margin (mm)<input id="margin" type="text" inputmode="numeric" maxlength="2"></label>
+<label>Gutter (mm)<input id="gap" type="text" inputmode="numeric" maxlength="2"></label>
+</div>
+<label class="check"><input id="rotate" type="checkbox"> Allow rows of rotated inserts</label>
+<div class="actions"><button id="arrange">Arrange sheet</button><button id="reset" class="secondary">Reset preset</button></div>
+<p id="pending" class="small" hidden>Inputs changed. Arrange to update the drawing.</p>
+<p id="error" role="alert" hidden></p>
+<p class="small">Whole millimetres for inserts; exact tenth-millimetre stock. Educational row model, not a machine cutting or printing guide.</p>
+</section>
+<section class="drawing" aria-label="Arranged sheet">
+<div class="drawing-head"><p class="kicker">02 / layout plate</p><span id="stock-size"></span></div>
+<div id="empty" hidden>No insert fits within the selected margins and orientation.</div>
+<svg id="plate" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="plate-title plate-desc"></svg>
+<div class="legend"><span><i class="original"></i> Original</span><span><i class="rotated"></i> Rotated</span><span><i></i> Unused stock</span></div>
+</section>
+<section id="receipt" class="receipt" aria-label="Calculation receipt">
+<p class="kicker">03 / row arithmetic</p>
+<div class="big"><output id="count">—</output><span>inserts / sheet</span></div>
+<dl><dt>Original-only grid</dt><dd id="original-grid"></dd><dt>Rotated-only grid (comparison)</dt><dd id="rotated-grid"></dd><dt>Best allowed grid</dt><dd id="best-grid"></dd><dt>Additional inserts over that grid</dt><dd id="gain"></dd><dt>Area utilization</dt><dd id="utilization"></dd><dt>Unused stock area</dt><dd id="blank"></dd><dt>Area-only upper bound</dt><dd id="upper"></dd></dl>
+<p class="small">The optimum is only within full-width, single-orientation horizontal rows. The area bound is not necessarily achievable.</p>
+<p id="live" role="status" aria-live="polite"></p>
+</section>
+</div>
+<section class="notes"><p class="kicker">04 / row ledger</p><h2>Every row is accounted for.</h2>
+<div id="row-ledger"></div>
+<p class="small">Stock dimensions: <a href="https://blogs.loc.gov/law/2017/12/standardization-and-the-law/">Library of Congress</a>. Independent educational concept inspired by an <a href="https://www.aut.ac.nz/news/stories/student-hackathon-works-to-reduce-waste">AUT packaging-waste hackathon</a>; no participation or actual resource savings claimed.</p>
+</section>
+</section>
+</main>
+<footer>Sheet Harbor · Offline after local loading · No uploads, account, measurements or machinery instructions.</footer>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
