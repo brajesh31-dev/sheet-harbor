@@ -1,0 +1,12 @@
+{
+  "stock": [
+    {"id":"a4","name":"A4","width":2100,"height":2970,"source":"Library of Congress (210 × 297 mm)"},
+    {"id":"letter","name":"US Letter","width":2159,"height":2794,"source":"Library of Congress (8.5 × 11 in; exact 25.4 mm/in)"},
+    {"id":"offcut","name":"Invented offcut","width":1700,"height":2300,"source":"Fictional classroom example"}
+  ],
+  "presets": [
+    {"id":"labels","name":"Label sheet","stock":"a4","width":50,"height":40,"margin":5,"gap":3,"rotate":true},
+    {"id":"notes","name":"Pocket notes","stock":"letter","width":80,"height":50,"margin":8,"gap":4,"rotate":true},
+    {"id":"tickets","name":"Offcut tags","stock":"offcut","width":100,"height":30,"margin":5,"gap":2,"rotate":false}
+  ]
+}
