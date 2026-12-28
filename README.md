@@ -51,6 +51,14 @@ The official [Library of Congress article about standardization](https://blogs.l
 
 Inspired by the broad material-waste problem described in the official [Auckland University of Technology student hackathon](https://www.aut.ac.nz/news/stories/student-hackathon-works-to-reduce-waste) report. This original independent educational application is not a participant solution, submission, award, endorsed project or implementation of the event's partner's work. No participant code, images, datasets or designs were used.
 
+## Verified source preview
+
+The [live bench](https://brajesh31-dev.github.io/sheet-harbor/) has a verified final code baseline [437c511](https://github.com/brajesh31-dev/sheet-harbor/commit/437c511112cbbd73f43214b17dc4fec67c89326a), with successful [Pages checks](https://github.com/brajesh31-dev/sheet-harbor/actions/runs/52331273137) and [CodeQL](https://github.com/brajesh31-dev/sheet-harbor/actions/runs/52331273114). The nine native model/static tests include 864 independently checked layouts. Ten direct static paths matched the deployed bytes after the SVG correction; an unknown path returned the custom HTTP 404. The later canonical-test correction did not change those site bytes.
+
+Actual live interaction checks recorded the default 21 inserts (18 original-only, 20 rotated-only) at 67.34% utilization; disabling rotation produced 18 at 57.72%. Invalid width `1e2` rejected the calculation and hid the stale plate. Reset restored 21. Selecting the US Letter preset displayed exact nominal dimensions 215.9 × 279.4 mm and 20 inserts in five rows at 66.31%.
+
+An SVG visibility regression and one test-only incomplete hostname regex finding were corrected; the recorded security dashboard showed zero open CodeQL alerts and one resolved alert after reanalysis, without dismissal. See the [verification record](docs/TESTING.md) for scope and limits. Successful tests are not a certification of all browser, security or production properties.
+
 ## Maintain
 
 - [Model and worked arithmetic](docs/MODEL.md)
